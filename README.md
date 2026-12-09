@@ -1,4 +1,32 @@
-# PKI coursework
-OpenSSL, Nginx (mTLS, CRL).
-Usage: ./pki.sh issue NAME | ./pki.sh revoke NAME
-Private keys are not stored here.
+# Курсова робота: інфраструктура відкритих ключів (PKI)
+
+Дворівнева PKI у середовищі GitHub Codespaces: кореневий та проміжний центри сертифікації, TLS-сервер зі взаємною автентифікацією (mTLS) та відкликання сертифікатів (CRL).
+
+## Технології
+
+OpenSSL, Nginx, Bash, GitHub Codespaces.
+
+## Файли
+
+| Файл | Призначення |
+|---|---|
+| `root-ca.cnf` | Конфігурація кореневого центру |
+| `int-ca.cnf` | Конфігурація проміжного центру |
+| `nginx.conf` | Конфігурація TLS-сервера |
+| `pki.sh` | Видача та відкликання клієнтських сертифікатів |
+
+## Використання
+
+Скрипт працює з уже розгорнутою інфраструктурою в каталозі `~/pki`. Кроки розгортання описані у звіті.
+
+```bash
+cd ~/pki
+sudo nginx -c $PWD/nginx.conf   # запуск сервера
+./pki.sh issue user1            # видати сертифікат
+curl --cacert root/certs/ca.crt --cert out/user1.crt --key out/user1.key https://localhost:8443
+./pki.sh revoke user1           # відкликати сертифікат
+```
+
+## Безпека
+
+Приватні ключі та резервні копії не зберігаються в репозиторії.
